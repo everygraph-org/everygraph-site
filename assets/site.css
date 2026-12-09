@@ -119,6 +119,7 @@ pre code { padding: 0; background: none; font-size: inherit; }
 .hero h1 { font-size: var(--text-5xl); line-height: var(--lh-5xl); letter-spacing: var(--tracking-tight); margin: var(--space-3) 0 var(--space-5); max-width: 11em; }
 .lead { font-size: var(--text-xl); line-height: var(--lh-xl); color: var(--ink-2); max-width: 34em; }
 .lead + .lead { margin-top: var(--space-4); }
+.hero .status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-4); font-size: var(--text-md); line-height: var(--lh-md); color: var(--muted); }
 
 /* ---- sections ---- */
 .band { padding: var(--space-8) 0; border-top: 1px solid var(--line); }
@@ -136,8 +137,17 @@ pre code { padding: 0; background: none; font-size: inherit; }
 .promises .n { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--muted); }
 .promises h3 { font-size: var(--text-2xl); line-height: var(--lh-2xl); letter-spacing: var(--tracking-tight); margin: var(--space-2) 0 var(--space-3); }
 .promises p { color: var(--ink-2); }
-.promises .today { margin-top: var(--space-4); padding-top: var(--space-3); border-top: 1px dashed var(--line-strong); font-size: var(--text-md); line-height: var(--lh-md); }
-.promises .today b { color: var(--ink); font-weight: 600; }
+
+/* how it works: a sequence of steps on one line, a dot where each begins; a planned step is dashed */
+.steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-5); margin-top: var(--space-6); }
+.steps li { position: relative; padding-top: var(--space-4); border-top: 2px solid var(--line-strong); }
+.steps li::before { content: ""; position: absolute; top: -6px; left: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.steps li.later { border-top-style: dashed; }
+.steps li.later::before { background: var(--bg); border: 2px solid var(--line-strong); }
+.steps .n { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--muted); }
+.steps h3 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); font-size: var(--text-lg); line-height: var(--lh-lg); margin: var(--space-1) 0 var(--space-2); }
+.steps p { color: var(--ink-2); font-size: var(--text-md); line-height: var(--lh-md); }
+.how-code { max-width: var(--content); margin-top: var(--space-7); }
 
 .goals { list-style: none; padding: 0; margin-top: var(--space-6); max-width: var(--content); counter-reset: g; }
 .goals li { counter-increment: g; display: grid; grid-template-columns: var(--space-6) 1fr; gap: var(--space-3); padding: var(--space-4) 0; border-top: 1px solid var(--line); }
@@ -185,6 +195,11 @@ pre code { padding: 0; background: none; font-size: inherit; }
   .promises { grid-template-columns: minmax(0, 1fr); }
   .promises li, .promises li:first-child, .promises li:last-child { padding: var(--space-5) 0; border-left: 0; border-top: 1px solid var(--line); }
   .promises li:first-child { border-top: 0; padding-top: 0; }
+  .steps { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .steps li { border-top: 0; border-left: 2px solid var(--line-strong); padding: 0 0 var(--space-5) var(--space-5); }
+  .steps li:last-child { padding-bottom: 0; }
+  .steps li.later { border-left-style: dashed; }
+  .steps li::before { top: 2px; left: -6px; }
   .split, .links { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
   .links { gap: 0; }
   .nf { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); padding-top: var(--space-8); padding-bottom: var(--space-8); }

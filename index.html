@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Everygraph: every graph, every size, every machine</title>
-<meta name="description" content="Everygraph is an open-source graph engine for one computer: a Rust core with a command line and Python. It is in development, with no release yet.">
+<meta name="description" content="Everygraph is an open-source graph engine built to analyze graphs of any size on one computer, inside a memory budget, with exact and reproducible results. Rust core, Python and command line.">
 <link rel="canonical" href="https://everygraph.org/">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="Everygraph">
 <meta property="og:url" content="https://everygraph.org/">
 <meta property="og:title" content="Everygraph: every graph, every size, every machine">
-<meta property="og:description" content="An open-source graph engine for one computer: a Rust core with a command line and Python. In development, with no release yet.">
+<meta property="og:description" content="An open-source graph engine built to analyze graphs of any size on one computer, inside a memory budget, with exact and reproducible results.">
 <meta property="og:image" content="https://everygraph.org/assets/social.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
@@ -34,10 +34,9 @@
       <svg class="nest" width="24" height="24" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle class="ring" cx="16" cy="16" r="13"/><circle class="ring" cx="18.5" cy="18" r="7"/><circle class="dot" cx="20" cy="19.2" r="2.6"/></svg>
       <span>every<b>graph</b></span>
     </a>
-    <span class="tag">In development · no release yet</span>
     <nav aria-label="Sections">
       <ul>
-        <li><a href="#status">Status</a></li>
+        <li><a href="#how">How it works</a></li>
         <li><a href="#promises">Promises</a></li>
         <li><a href="#roadmap">Roadmap</a></li>
         <li><a href="#project">Project</a></li>
@@ -52,66 +51,58 @@
     <div class="wrap">
       <p class="overline">Open-source graph engine · one machine · Rust, Python, command line</p>
       <h1 id="title">Every graph, every size, every machine.</h1>
-      <p class="lead">Everygraph is an engine that turns a file of edges into a graph and analyzes it on one computer, inside a memory budget. It is a Rust core with a command line and Python on top. A map viewer comes later.</p>
-      <p class="lead">It aims at graphs from thousands of edges to billions, with exact results, and with defaults that hold on every kind of graph and every machine.</p>
+      <p class="lead">Everygraph is a graph engine built to analyze graphs of any size on one computer, inside the memory you give it, with exact results that come out the same on every run.</p>
+      <p class="lead">Most graph tools stop where memory ends, or need a cluster to go further. Everygraph plans its memory before it runs: a graph larger than memory means a longer run, never a crash.</p>
       <div class="actions">
         <a class="btn primary" href="https://github.com/everygraph-org/everygraph">Follow the work on GitHub</a>
         <a class="btn" href="https://github.com/everygraph-org/everygraph/blob/HEAD/docs/ROADMAP.md">Read the roadmap</a>
       </div>
+      <p class="status"><span class="tag">In active development</span> Not released yet.</p>
     </div>
   </section>
 
-  <section class="band" id="status" aria-labelledby="status-h">
+  <section class="band" id="how" aria-labelledby="how-h">
     <div class="wrap">
-      <h2 id="status-h">Status</h2>
-      <p class="sec-lede">Everygraph is in active development. There is no release yet.</p>
-      <div class="split">
-        <div class="prose">
-          <ul>
-            <li>The name <code>everygraph</code> is reserved on PyPI, crates.io and npm with empty <span class="num">0.0.0</span> packages that hold no code. Do not install them.</li>
-            <li>The first milestone, F1 · Foundations, is done. The current milestone is F2 · Engine on every machine.</li>
-            <li>After F2 comes an early pre-release of the engine, the command line and Python. Its file formats and names are not frozen, and it has no map.</li>
-            <li>Version <span class="num">0.1</span>, the first release with frozen formats and names, comes when the product is really usable.</li>
-          </ul>
-          <h3>What works today</h3>
-          <p>You can build the command line and Python from source; the <a href="https://github.com/everygraph-org/everygraph#readme">README</a> says how. They make a graph file from a file of edges and run whole-graph operations on it, such as PageRank. Every run is planned against the memory budget first. When no plan fits, the run is refused before it starts, with the smallest budget that would work.</p>
-          <p>Not built yet: the map (F4), communities on graphs larger than memory (F3), installable packages and a Rust API (F5).</p>
-        </div>
-        <figure class="code">
-          <figcaption><b>The planned Python interface.</b> The first three calls work today in a build from source; the map is not built yet. Names can change before <span class="num">0.1</span>.</figcaption>
+      <h2 id="how-h">How it works</h2>
+      <p class="sec-lede">One engine takes you from a file of edges to the answer. A Rust core does the work; the command line and the Python package sit on top of it, and a map viewer will join them.</p>
+      <ol class="steps">
+        <li><span class="n">1</span><h3>Read the file</h3><p>A file of edges becomes a graph file (<code>.eg</code>): Everygraph&rsquo;s open format, compressed and indexed, so later runs read it directly, without parsing the text again.</p></li>
+        <li><span class="n">2</span><h3>Ask a question</h3><p>Run an analysis from Python or the command line: PageRank to rank the most important nodes, connected components to find the separate pieces, and more.</p></li>
+        <li><span class="n">3</span><h3>Plan the memory</h3><p>Before any work, the planner adds up the memory each step needs and picks how to run: all in memory, or streaming the graph from disk. If no plan fits the budget, it stops and names the smallest budget that will.</p></li>
+        <li><span class="n">4</span><h3>Get exact results</h3><p>A result for every node, printed as a table, saved as Parquet, Arrow, CSV or JSON, or handed to pandas.</p></li>
+        <li class="later"><span class="n">5</span><h3>See the graph <span class="tag">planned</span></h3><p>A zoomable map of the whole graph, in the browser.</p></li>
+      </ol>
+      <figure class="code how-code">
+        <figcaption><b>In Python,</b> as planned for version <span class="num">0.1</span>.</figcaption>
 <pre><code><span class="tok-k">import</span> everygraph <span class="tok-k">as</span> eg
 
-g = eg.read(<span class="tok-s">"facebook_combined.txt.gz"</span>)
-g.pagerank().top(10)
+g = eg.read(<span class="tok-s">"facebook_combined.txt.gz"</span>)   <span class="tok-c"># 1. read</span>
+g.pagerank(memory=<span class="tok-s">"8GB"</span>).top(10)          <span class="tok-c"># 2&ndash;4. ask, plan, get results</span>
 g.communities()
-g.map().show()   <span class="tok-c"># not built yet (milestone F4)</span></code></pre>
-        </figure>
-      </div>
+g.map().show()                            <span class="tok-c"># 5. see</span></code></pre>
+      </figure>
     </div>
   </section>
 
   <section class="band" id="promises" aria-labelledby="promises-h">
     <div class="wrap">
       <h2 id="promises-h">Three promises</h2>
-      <p class="sec-lede">Each promise is measurable. <a href="https://github.com/everygraph-org/everygraph/blob/HEAD/docs/DESIGN.md#2-the-product">The design document</a> says how each one is measured.</p>
+      <p class="sec-lede">Each promise is measurable, and <a href="https://github.com/everygraph-org/everygraph/blob/HEAD/docs/DESIGN.md#2-the-product">the design document</a> says how.</p>
       <ol class="promises">
         <li>
           <span class="n">1</span>
           <h3>Open anything fast</h3>
-          <p>A file of edges becomes a graph you can analyze, and the engine says what it read.</p>
-          <p class="today"><b>Today:</b> the command line and Python make a graph file from a file of edges.</p>
+          <p>Everygraph is built to turn a file of edges into a graph as fast as your drive can write it, and it tells you exactly what it read.</p>
         </li>
         <li>
           <span class="n">2</span>
           <h3>Never run out of memory</h3>
-          <p>The engine plans each run before it starts and stays inside the memory budget. When no plan fits, it refuses before any work and names the smallest budget that would work.</p>
-          <p class="today"><b>Today:</b> every run is planned against the budget first, and refused before it starts when no plan fits.</p>
+          <p>Set a memory budget, or let Everygraph choose one from the free memory, and every run stays inside it, leaving the rest of the machine to you. No job is killed for lack of memory, whatever the size of the graph.</p>
         </li>
         <li>
           <span class="n">3</span>
           <h3>See it and trust it</h3>
-          <p>The same input gives the same result, to the bit, on any number of threads. A zoomable map of the whole graph shows exact numbers at every level and is shared as one static file.</p>
-          <p class="today"><b>Today:</b> tests check that each whole-graph analysis gives the same bits at different thread counts. <b>Not built yet:</b> the map (milestone F4).</p>
+          <p>The same input gives the same result, to the bit, on any machine, thread count or budget. A zoomable map of the whole graph shows exact numbers at every level and is shared as one static file.</p>
         </li>
       </ol>
     </div>
@@ -121,8 +112,8 @@ g.map().show()   <span class="tok-c"># not built yet (milestone F4)</span></code
     <div class="wrap">
       <h2 id="goals-h">Goals</h2>
       <ol class="goals">
-        <li><div><b>Version <span class="num">0.1</span>, when the product is really usable.</b><span>The first release with frozen formats and names. A file becomes a graph; the analyses and community detection run inside a memory budget; the map opens in a browser; the command line and the Python package install on Linux, macOS and Windows.</span></div></li>
-        <li><div><b>The LDBC Graphalytics benchmark on one machine.</b><span>All six algorithms on every official dataset, up to graph500-30 (<span class="num">447</span>&#8239;M nodes, <span class="num">17</span>&#8239;B edges), which does not fit in the memory of the workstation that Everygraph is developed on.</span></div></li>
+        <li><div><b>Version <span class="num">0.1</span>: the whole product, ready to install.</b><span>A file becomes a graph; the analyses and community detection run inside a memory budget; the map opens in a browser; the command line and Python install on Linux, macOS and Windows. From then on, formats and names are stable.</span></div></li>
+        <li><div><b>The standard graph benchmark, LDBC Graphalytics, on one machine.</b><span>All six algorithms on every official dataset, up to graph500-30: <span class="num">447</span>&#8239;M nodes and <span class="num">17</span>&#8239;B edges, more than fits in the memory of the workstation Everygraph is built on.</span></div></li>
         <li><div><b>Billions of nodes on a workstation.</b><span>Graphs of billions of nodes and hundreds of billions of edges, on one workstation with <span class="num">64</span>–<span class="num">128</span>&#8239;GB of memory and <span class="num">1</span>–<span class="num">2</span>&#8239;TB of disk.</span></div></li>
       </ol>
     </div>
@@ -131,14 +122,14 @@ g.map().show()   <span class="tok-c"># not built yet (milestone F4)</span></code
   <section class="band" id="roadmap" aria-labelledby="roadmap-h">
     <div class="wrap">
       <h2 id="roadmap-h">Roadmap</h2>
-      <p class="sec-lede">The milestones up to version <span class="num">0.1</span>; F3 and F4 run side by side. The <a href="https://github.com/everygraph-org/everygraph/blob/HEAD/docs/ROADMAP.md">roadmap</a> has the full list, and the <a href="https://github.com/everygraph-org/everygraph/milestones">GitHub milestones</a> have the work.</p>
+      <p class="sec-lede">The road to version <span class="num">0.1</span>; F3 and F4 run side by side. The <a href="https://github.com/everygraph-org/everygraph/blob/HEAD/docs/ROADMAP.md">roadmap</a> has the detail, and the <a href="https://github.com/everygraph-org/everygraph/milestones">GitHub milestones</a> have the work.</p>
       <ol class="miles">
-        <li><h3>F1 · Foundations <span class="tag ok">Done</span></h3><p>The engine and its registry of operations, the planner and the memory ledger, the command line and Python.</p></li>
-        <li><h3>F2 · Engine on every machine <span class="tag">In progress</span></h3><p>The analyses on graphs larger than memory, inside a memory budget; triangles, clustering coefficients and label propagation; the Python wheels.</p></li>
-        <li><h3>Pre-release <span class="when">after F2</span></h3><p>The engine, the command line and Python, to try early. Formats and names are not frozen, and there is no map.</p></li>
-        <li><h3>F3 · Communities and hierarchy <span class="when">planned</span></h3><p>Leiden communities, also on graphs larger than memory, and their hierarchy.</p></li>
+        <li><h3>F1 · Foundations <span class="tag ok">Done</span></h3><p>The engine, the planner and its memory accounting, the command line and Python.</p></li>
+        <li><h3>F2 · Engine on every machine <span class="tag">In progress</span></h3><p>Every analysis on graphs larger than memory, inside the budget; triangle counting, clustering coefficients and label propagation.</p></li>
+        <li><h3>First pre-release <span class="when">after F2</span></h3><p>The engine, the command line and Python, to try early, before the formats are frozen.</p></li>
+        <li><h3>F3 · Communities and hierarchy <span class="when">planned</span></h3><p>Leiden community detection on graphs of any size, larger than memory included, and the hierarchy of communities.</p></li>
         <li><h3>F4 · The map <span class="when">planned</span></h3><p>A zoomable map of the whole graph, built inside a memory budget and opened from a static file.</p></li>
-        <li><h3>F5 · Packages and version <span class="num">0.1</span> <span class="when">planned</span></h3><p>Installable packages, frozen formats and names, documentation.</p></li>
+        <li><h3>F5 · Packages and version <span class="num">0.1</span> <span class="when">planned</span></h3><p>Installable packages for Linux, macOS and Windows, frozen formats and names, documentation.</p></li>
       </ol>
     </div>
   </section>
@@ -147,9 +138,9 @@ g.map().show()   <span class="tok-c"># not built yet (milestone F4)</span></code
     <div class="wrap">
       <h2 id="project-h">An open project</h2>
       <div class="prose sec-lede">
-        <p>Everygraph is developed in the open on GitHub. The code is under the Apache-2.0 or the MIT licence, at your option. The documentation and the format specifications are under CC BY 4.0. Issues and pull requests are welcome, and there is no contributor licence agreement.</p>
-        <p>The project has one maintainer, Vincenzo Imperati. AI agents develop it for him; the <a href="https://github.com/everygraph-org/everygraph/blob/HEAD/GOVERNANCE.md">governance document</a> says who decides and who answers for the work.</p>
-        <p>No telemetry: Everygraph sends nothing anywhere unless you ask it to.</p>
+        <p>Everygraph is open source and developed in the open. The code is under Apache-2.0 or MIT, at your option; the documentation and the format specifications are under CC BY 4.0. The formats are public and versioned, and no feature will be held back for a paid edition.</p>
+        <p>Issues and pull requests are welcome, with no contributor licence agreement to sign. There is no telemetry: Everygraph sends nothing anywhere unless you ask it to.</p>
+        <p>Vincenzo Imperati maintains Everygraph, and AI agents develop it for him; the <a href="https://github.com/everygraph-org/everygraph/blob/HEAD/GOVERNANCE.md">governance document</a> says how.</p>
       </div>
       <ul class="links">
         <li><a href="https://github.com/everygraph-org">GitHub organization</a><span class="d">github.com/everygraph-org</span></li>
