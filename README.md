@@ -10,6 +10,7 @@ The website of [Everygraph](https://github.com/everygraph-org/everygraph): one p
 | `assets/site.css` | The one stylesheet, light and dark theme. |
 | `assets/fonts/` | Inter and JetBrains Mono, subset to Latin, with their licences (SIL Open Font License 1.1). |
 | `assets/social.png` | The image that links on other sites show (Open Graph). |
+| `assets/avatar.png` | The mark as a square picture, for the project's profiles (GitHub, registries); the Seal of the Everygraph style without its round corners. |
 | `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | The Everygraph mark. |
 | `robots.txt`, `vercel.json` | Crawler rules; clean URLs and security headers. |
 
