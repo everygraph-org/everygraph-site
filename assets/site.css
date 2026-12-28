@@ -130,13 +130,11 @@ pre code { padding: 0; background: none; font-size: inherit; }
 .prose li + li { margin-top: var(--space-2); }
 .prose li::marker { color: var(--muted); }
 
-.promises { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--space-6); }
-.promises li { padding: 0 var(--space-6); border-left: 1px solid var(--line); }
-.promises li:first-child { padding-left: 0; border-left: 0; }
-.promises li:last-child { padding-right: 0; }
-.promises .n { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--muted); }
-.promises h3 { font-size: var(--text-2xl); line-height: var(--lh-2xl); letter-spacing: var(--tracking-tight); margin: var(--space-2) 0 var(--space-3); }
-.promises p { color: var(--ink-2); }
+/* what it is: eight parts of the same weight, two in a row */
+.parts { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-8); margin-top: var(--space-6); }
+.parts li { padding: var(--space-5) 0; border-top: 1px solid var(--line); }
+.parts h3 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); }
+.parts p { color: var(--ink-2); margin-top: var(--space-2); max-width: 34em; }
 
 /* how it works: a sequence of steps on one line, a dot where each begins; a planned step is dashed */
 .steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-5); margin-top: var(--space-6); }
@@ -192,9 +190,7 @@ pre code { padding: 0; background: none; font-size: inherit; }
 
 /* ---- narrow screens ---- */
 @media (max-width: 960px) {
-  .promises { grid-template-columns: minmax(0, 1fr); }
-  .promises li, .promises li:first-child, .promises li:last-child { padding: var(--space-5) 0; border-left: 0; border-top: 1px solid var(--line); }
-  .promises li:first-child { border-top: 0; padding-top: 0; }
+  .parts { grid-template-columns: minmax(0, 1fr); }
   .steps { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .steps li { border-top: 0; border-left: 2px solid var(--line-strong); padding: 0 0 var(--space-5) var(--space-5); }
   .steps li:last-child { padding-bottom: 0; }
